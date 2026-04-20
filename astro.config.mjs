@@ -4,7 +4,7 @@ import react from '@astrojs/react'
 
 export default defineConfig({
   site: 'https://bmillerz.github.io',
-  base: '/voast-landing',
+  base: '/voast-landing/',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

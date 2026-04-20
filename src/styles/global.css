@@ -1,1 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-bg: #FFFFFF;
+  --color-surface: #F4F4F7;
+  --color-border: #E5E7EB;
+  --color-accent: #7C3AED;
+  --color-accent-light: #A78BFA;
+  --color-ink: #0A0A0F;
+  --color-muted: #6B7280;
+  --color-dark: #0A0A0A;
+  --color-dark-muted: #9CA3AF;
+
+  /* Font families */
+  --font-brand: 'Cal Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Letter spacing */
+  --tracking-tightest: -0.04em;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}

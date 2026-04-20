@@ -3,8 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@astrojs/react'
 
 export default defineConfig({
-  site: 'https://bmillerz.github.io',
-  base: '/voast-landing/',
+  site: 'https://voast.app',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

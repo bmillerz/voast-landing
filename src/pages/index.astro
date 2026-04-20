@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import Waveform from '../components/Waveform.astro'
 import { WaitlistForm } from '../components/WaitlistForm'
+import ExamplePostCard from '../components/ExamplePostCard.astro'
 ---
 
 <Layout title="Voast — Think out loud. Post in your voice.">
@@ -82,6 +83,48 @@ import { WaitlistForm } from '../components/WaitlistForm'
           <p class="text-muted leading-relaxed">One tap to X. LinkedIn and more platforms coming soon.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- From ramble to post -->
+  <section class="bg-white py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-brand text-3xl sm:text-4xl tracking-tightest">
+          From ramble to post
+        </h2>
+        <span class="text-xs px-2 py-1 rounded-full bg-surface text-muted border border-border">Example</span>
+      </div>
+      <p class="text-muted leading-relaxed mb-12 max-w-2xl">
+        90 seconds of voice notes became these three posts. No edits.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-surface rounded-2xl p-6 border border-border">
+          <div class="mb-5 opacity-60">
+            <Waveform />
+          </div>
+          <p class="text-muted text-sm leading-relaxed font-mono">
+            OK so today we shipped the CSV import thing. Finally. I've been sitting on this feature request for like four months and it turns out it was a three-day build, not a three-week build, I just kept overthinking it. Which, classic. Anyway we shipped it this morning and I've already had two customers email saying they moved like 10,000 contacts over in under a minute, which is cool because the old way was click, click, click, and you'd want to die. One of them, Sarah from that marketing agency, she told me she'd been waiting for this since she signed up in January. So, sorry Sarah. But also, there's a version of this where I keep saying no to features because they feel big and then they turn out not to be big and I'm leaving money on the table for months. I need to be better at prototyping this stuff in an afternoon before I write it off. Anyway. Tomorrow I want to post about the import thing, and also the whole "three-day vs three-week" thing because I think that's the more interesting lesson. And we're hiring a second engineer now so if anyone knows someone good at Postgres and Elixir…
+          </p>
+        </div>
+        <div class="flex flex-col gap-5">
+          <ExamplePostCard handle="founder">
+            <p>Shipped CSV import today.</p>
+            <p>Two customers moved 10k+ contacts in under a minute this morning. The old flow was click, click, click, and pray.</p>
+            <p>We should've built this four months ago. Sorry, Sarah.</p>
+          </ExamplePostCard>
+          <ExamplePostCard handle="founder">
+            <p>I sat on a feature request for four months because it felt big.</p>
+            <p>Turned out to be a three-day build, not a three-week build. I just never prototyped it.</p>
+            <p>Before you say no to something that feels big, spend an afternoon on it. Most things are smaller than they look.</p>
+          </ExamplePostCard>
+          <ExamplePostCard handle="founder">
+            <p>Hiring a second engineer.</p>
+            <p>Postgres + Elixir. Early-stage. We ship fast and just had our best product week in months.</p>
+            <p>If that's you, or you know someone, reply or DM.</p>
+          </ExamplePostCard>
+        </div>
+      </div>
     </div>
   </section>
 

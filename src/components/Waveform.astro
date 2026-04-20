@@ -1,0 +1,43 @@
+---
+// src/components/Waveform.astro
+// Nine vertical bars with staggered scale animations. No JS, no external
+// libs — just CSS. Mirrors the app's WaveformAnimation visually without
+// needing to port Reanimated code.
+---
+
+<div class="waveform" aria-hidden="true">
+  {Array.from({ length: 9 }).map((_, i) => (
+    <span style={`--i: ${i}`} />
+  ))}
+</div>
+
+<style>
+  .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 96px;
+  }
+  .waveform span {
+    display: block;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+    border-radius: 9999px;
+    transform-origin: center;
+    animation: pulse 1.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.12s);
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scaleY(0.25);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+</style>

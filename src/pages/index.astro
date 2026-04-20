@@ -1,17 +1,96 @@
 ---
-import '../styles/global.css';
+import Layout from '../layouts/Layout.astro'
+import Waveform from '../components/Waveform.astro'
+import { WaitlistForm } from '../components/WaitlistForm'
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Voast</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Voast — Think out loud. Post in your voice.">
+  <!-- Hero -->
+  <section class="bg-dark text-white">
+    <div class="max-w-3xl mx-auto px-6 pt-10 pb-24 sm:pt-14 sm:pb-32 flex flex-col items-center text-center">
+      <span class="font-brand text-xl tracking-tightest text-white/90">Voast</span>
+
+      <div class="mt-20 sm:mt-24">
+        <Waveform />
+      </div>
+
+      <h1 class="mt-10 font-brand text-[42px] sm:text-6xl leading-[1.05] tracking-tightest">
+        Think out loud.<br />
+        <span class="text-accent-light">Post in your voice.</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-base sm:text-lg text-white/70 leading-relaxed">
+        Ramble, rant, riff. Voast turns your messy thoughts into polished posts for every platform — in your voice, not a chatbot's.
+      </p>
+
+      <div class="mt-10 w-full flex justify-center">
+        <WaitlistForm client:load source="hero" />
+      </div>
+
+      <p class="mt-4 text-xs text-dark-muted">
+        No credit card · Built for iOS first
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-white py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="font-brand text-3xl sm:text-4xl tracking-tightest text-center mb-14">
+        How it works
+      </h2>
+      <ol class="grid grid-cols-1 sm:grid-cols-3 gap-10">
+        <li class="text-center">
+          <div class="font-brand text-accent text-5xl mb-3">1</div>
+          <h3 class="font-semibold text-lg mb-2">Record</h3>
+          <p class="text-muted leading-relaxed">Open the app, tap once, ramble.</p>
+        </li>
+        <li class="text-center">
+          <div class="font-brand text-accent text-5xl mb-3">2</div>
+          <h3 class="font-semibold text-lg mb-2">Refine</h3>
+          <p class="text-muted leading-relaxed">Voast drafts posts in your voice — tweak with another voice note if you want.</p>
+        </li>
+        <li class="text-center">
+          <div class="font-brand text-accent text-5xl mb-3">3</div>
+          <h3 class="font-semibold text-lg mb-2">Post</h3>
+          <p class="text-muted leading-relaxed">One tap to X or LinkedIn.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why Voast -->
+  <section class="bg-surface py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="font-brand text-3xl sm:text-4xl tracking-tightest text-center mb-14">
+        Why Voast
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-6 border border-border">
+          <h3 class="font-semibold text-lg mb-2">In your voice</h3>
+          <p class="text-muted leading-relaxed">Not a chatbot's. Your phrasing, your tone, your jokes.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-border">
+          <h3 class="font-semibold text-lg mb-2">Under 60 seconds</h3>
+          <p class="text-muted leading-relaxed">From thought to post, without the typing interruption.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-border">
+          <h3 class="font-semibold text-lg mb-2">Where you already post</h3>
+          <p class="text-muted leading-relaxed">X and LinkedIn today, more coming.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-dark text-white py-20 px-6">
+    <div class="max-w-xl mx-auto text-center">
+      <h2 class="font-brand text-3xl sm:text-4xl tracking-tightest mb-6">
+        Get notified when we launch on the App Store.
+      </h2>
+      <div class="flex justify-center">
+        <WaitlistForm client:load source="footer" />
+      </div>
+    </div>
+  </section>
+</Layout>

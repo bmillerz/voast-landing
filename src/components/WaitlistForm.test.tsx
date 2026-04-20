@@ -17,4 +17,25 @@ describe('WaitlistForm', () => {
     expect(screen.getByPlaceholderText(/you@example/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /join/i })).toBeInTheDocument()
   })
+
+  it('submits the email and source to the waitlist table', async () => {
+    const insertSpy = vi.fn(async () => ({ error: null }))
+    const { supabase } = await import('../lib/supabase')
+    // @ts-expect-error override mock per-test
+    supabase.from = vi.fn(() => ({ insert: insertSpy }))
+
+    const user = (await import('@testing-library/user-event')).default.setup()
+    render(<WaitlistForm source="footer" />)
+
+    await user.type(screen.getByPlaceholderText(/you@example/i), 'ada@example.com')
+    await user.click(screen.getByRole('button', { name: /join/i }))
+
+    expect(insertSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: 'ada@example.com',
+        source: 'footer',
+      }),
+    )
+    expect(await screen.findByRole('status')).toHaveTextContent(/on the list/i)
+  })
 })

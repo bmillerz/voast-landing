@@ -14,12 +14,17 @@ export function WaitlistForm({ source }: Props) {
     e.preventDefault()
     if (website) return // bot filled the honeypot — silently drop
     setStatus('submitting')
-    await supabase.from('waitlist').insert({
+    const { error } = await supabase.from('waitlist').insert({
       email: email.trim().toLowerCase(),
       source,
       user_agent: navigator.userAgent,
     })
-    // Even on unique-violation we surface success — don't leak membership.
+    // Unique-violation (23505) is expected — we show success either way so we
+    // don't leak waitlist membership. Log anything else so real failures don't
+    // silently eat signups.
+    if (error && error.code !== '23505') {
+      console.error('waitlist insert failed', error)
+    }
     setStatus('done')
   }
 

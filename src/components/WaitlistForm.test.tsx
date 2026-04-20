@@ -38,4 +38,22 @@ describe('WaitlistForm', () => {
     )
     expect(await screen.findByRole('status')).toHaveTextContent(/on the list/i)
   })
+
+  it('silently drops submissions that fill the honeypot field', async () => {
+    const insertSpy = vi.fn(async () => ({ error: null }))
+    const { supabase } = await import('../lib/supabase')
+    // @ts-expect-error override mock per-test
+    supabase.from = vi.fn(() => ({ insert: insertSpy }))
+
+    const user = (await import('@testing-library/user-event')).default.setup()
+    const { container } = render(<WaitlistForm source="hero" />)
+
+    const honeypot = container.querySelector('input[name="website"]') as HTMLInputElement
+    // Bots fill every field — simulate that.
+    await user.type(honeypot, 'http://spam.example.com')
+    await user.type(screen.getByPlaceholderText(/you@example/i), 'bot@example.com')
+    await user.click(screen.getByRole('button', { name: /join/i }))
+
+    expect(insertSpy).not.toHaveBeenCalled()
+  })
 })
